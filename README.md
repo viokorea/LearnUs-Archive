@@ -1,15 +1,19 @@
-# LearnUs Archive 0.9.2 · Mac · Apple Silicon 공개 시험판
+# LearnUs Archive
 
-[**Mac · Apple Silicon용 다운로드**](https://github.com/viokorea/Learnus-Downloader/releases/download/v0.9.2-macos.1/LearnUs-Archive-0.9.2-macOS-arm64.zip) · [설치 안내](https://viokorea.github.io/Learnus-Downloader/guide/#macos) · [사용 방법](https://viokorea.github.io/Learnus-Downloader/guide/#backup)
+연세대 런어스 강의자료를 여러 과목에서 한 번에 저장하고 내 컴퓨터에서 다시 보세요.
 
-Google Drive에 사본을 올리고 싶을 때만 **Drive 업로드 → Google로 로그인**을 누르세요. 앱이 사용하는 파일에 한정된 권한(`drive.file`)을 요청합니다.
+**[Windows 64비트용 다운로드](https://github.com/viokorea/Learnus-Downloader/releases/download/v0.9.2/LearnUs-Archive-0.9.2-Windows-x64-setup.exe)** · **[Mac Apple Silicon용 다운로드](https://github.com/viokorea/Learnus-Downloader/releases/download/v0.9.2-macos.1/LearnUs-Archive-0.9.2-macOS-arm64.zip)**
 
-보안 설정은 그대로 두세요. Apple 개발자 서명과 공증이 없어 실행이 제한될 수 있어요. Intel Mac은 지원하지 않아요. 출처가 의심되거나 위험 경고가 뜨면 설치를 중단하세요.
+[홈페이지](https://viokorea.github.io/Learnus-Downloader/) · [실제 사용 영상](https://viokorea.github.io/Learnus-Downloader/#demo) · [설치 및 사용 방법](https://viokorea.github.io/Learnus-Downloader/guide/) · [자주 묻는 질문](https://viokorea.github.io/Learnus-Downloader/guide/#help)
 
-학교 로그인 없이 먼저 사용하려면 [예시 강의 ZIP](https://github.com/viokorea/Learnus-Downloader/releases/download/v0.9.2-macos.1/LearnUs-Archive-Demo.zip)을 받아 압축을 풀지 않고 **설정 → ZIP 가져오기**를 선택하세요. 본인에게 저장이 허용된 자료만 개인 학습에 사용하세요.
+## 처음 사용하는 분께
 
-연세대학교와 Google이 운영하거나 후원하는 앱이 아닙니다. [이용 안내](https://viokorea.github.io/Learnus-Downloader/terms/) · [개인정보처리방침](https://viokorea.github.io/Learnus-Downloader/privacy/) · [문의](mailto:yonsei@yonsei.ac.kr)
+1. 컴퓨터에 맞는 앱을 받으세요. Windows는 설치 파일을 실행하고 Mac은 ZIP을 풀어 응용 프로그램 폴더로 옮기세요.
+2. **나의 강의 → 추가 백업**에서 학교 계정으로 로그인하고 필요한 과목과 자료를 선택하세요.
+3. **로컬 백업 시작**을 누르세요. 저장된 자료는 **나의 강의**에서 다시 볼 수 있어요. Google Drive는 선택 사항이에요.
 
-[배포 파일 확인용 SHA-256 목록](https://github.com/viokorea/Learnus-Downloader/releases/download/v0.9.2-macos.1/SHA256SUMS.txt) · [동봉 FFmpeg 소스와 빌드 방법](https://github.com/viokorea/Learnus-Downloader/releases/download/v0.9.2-macos.1/LearnUs-FFmpeg-8.1.4-macOS-source.zip)
+설치 전에 [보안 경고 안내](https://viokorea.github.io/Learnus-Downloader/guide/#blocked)를 확인하세요. Windows는 코드 서명이 없고 Mac은 개발자 서명과 공증을 받지 않은 시험판입니다.
 
-GitHub가 자동으로 만드는 Source code 압축 파일에는 이 배포 저장소의 자료만 들어 있습니다. 앱은 맨 위의 다운로드 링크에서 받으세요.
+[버전별 다운로드](https://github.com/viokorea/Learnus-Downloader/releases) · [이용 안내](https://viokorea.github.io/Learnus-Downloader/terms/) · [개인정보처리방침](https://viokorea.github.io/Learnus-Downloader/privacy/) · [문의](mailto:yonsei@yonsei.ac.kr)
+
+이곳은 홈페이지와 배포 파일을 제공하는 저장소입니다. 연세대학교 및 Google과 제휴하지 않은 개인 프로젝트입니다.
