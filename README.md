@@ -2,7 +2,7 @@
 
 연세대 런어스 강의자료를 여러 과목에서 한 번에 저장하고 내 컴퓨터에서 다시 보세요.
 
-**[Windows 64비트용 다운로드](https://github.com/viokorea/LearnUs-Archive/releases/download/v0.9.3/LearnUs-Archive-0.9.3-Windows-x64-setup.exe)** · **[Mac Apple Silicon용 다운로드](https://github.com/viokorea/LearnUs-Archive/releases/download/v0.9.3-macos.1/LearnUs-Archive-0.9.3-macOS-arm64.zip)**
+**[Windows 64비트용 다운로드](https://github.com/viokorea/LearnUs-Archive/releases/download/v0.9.4/LearnUs-Archive-0.9.4-Windows-x64-setup.exe)** · **[Mac Apple Silicon용 다운로드](https://github.com/viokorea/LearnUs-Archive/releases/download/v0.9.4-macos.1/LearnUs-Archive-0.9.4-macOS-arm64.zip)**
 
 [홈페이지](https://viokorea.github.io/LearnUs-Archive/) · [실제 사용 영상](https://viokorea.github.io/LearnUs-Archive/#demo) · [설치 및 사용 방법](https://viokorea.github.io/LearnUs-Archive/guide/) · [자주 묻는 질문](https://viokorea.github.io/LearnUs-Archive/guide/#help)
 
