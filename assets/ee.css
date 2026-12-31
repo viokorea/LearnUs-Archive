@@ -84,11 +84,8 @@ header .top { min-height:64px;padding-block:10px }
 .picker label { cursor:pointer }
 .section-line { display:flex;align-items:center;gap:3px }
 .section-choice { flex:1;gap:8px;font-size:var(--small);padding:6px;border-radius:7px }
-.view-section,#end-preview { color:var(--accent);background:var(--sky);padding:7px 10px;font-weight:600;border-radius:7px;font-size:var(--meta) }
-.view-section[aria-pressed=true],.view-section:hover,#end-preview:hover { color:white;background:var(--blue) }
-.schedule.inspecting>[data-day] { grid-template-columns:repeat(var(--lanes),minmax(0,1fr));flex-basis:calc(var(--lanes) * 148px) }
-.schedule.inspecting strong { grid-column:1/-1 }
-.schedule .stack.inspected { outline:2px dashed var(--accent);outline-offset:-2px;background:var(--sky);color:var(--accent) }
+.view-section { color:var(--accent);background:var(--sky);padding:7px 10px;font-weight:600;border-radius:7px;font-size:var(--meta) }
+.view-section:hover { color:white;background:var(--blue) }
 .section-choice small { display:block;color:var(--muted);font-size:12px }
 .section-choice:has(:checked) { background:var(--sky) }
 .section-choice:hover,.ee-days button:hover,.filters button:hover { background:var(--hover) }

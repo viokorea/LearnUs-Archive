@@ -99,10 +99,6 @@ function range(start, end) {
 }
 
 function toggleCourse(course) {
-  if (inspecting === course) {
-    expandedDay = returnView.day;
-    inspecting = null;
-  }
   const key = choiceKey(course);
   if (isChosen(course)) chosen.delete(key);
   else chosen.set(key, course);
@@ -234,34 +230,32 @@ async function downloadTimetable(rows, day, selected) {
 
 let expandedDay = '';
 let preview = new Set();
-let inspecting = null;
-let returnView;
-const endPreview = planner.querySelector('#end-preview');
-
-function inspect(course) {
-  if (inspecting === course) return closeInspection();
-  if (!inspecting) returnView = {day:expandedDay, left:grid.scrollLeft, top:grid.scrollTop};
-  inspecting = course;
+function showSection(course) {
   expandedDay = '';
-  render(true);
-  const first = grid.querySelector('.inspected');
-  if (first) grid.scrollTo(Math.max(0,first.offsetLeft - 52), Math.max(0,first.offsetTop - 46));
-  if (matchMedia('(max-width:960px)').matches) endPreview.scrollIntoView({block:'start'});
+  if (!isChosen(course)) mine.ariaPressed = 'false';
+  render(true, course);
+  const cards = [...grid.querySelectorAll('[data-course="' + course.id + '"]')]
+    .map(button => button.closest('.stack'));
+  const first = cards.sort((a,b) => a.offsetTop - b.offsetTop)[0];
+  if (first) {
+    const inView = cards.every(card => card.offsetTop >= grid.scrollTop + 38 &&
+      card.offsetTop + card.offsetHeight <= grid.scrollTop + grid.clientHeight &&
+      card.offsetLeft >= grid.scrollLeft + 44 && card.offsetLeft + card.offsetWidth <= grid.scrollLeft + grid.clientWidth);
+    if (!inView) grid.scrollTo(Math.max(0,first.offsetLeft - 52), Math.max(0,first.offsetTop - 46));
+  }
+  if (matchMedia('(max-width:960px)').matches) grid.scrollIntoView({block:'nearest'});
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const card of cards) {
+    const ring = {boxShadow:'inset 0 0 0 3px var(--accent)'};
+    if (reduced) card.animate([ring,ring], {duration:1300});
+    else card.animate([{}, {...ring, backgroundColor:'var(--blue)', color:'white'}, {}],
+      {duration:650, iterations:2, easing:'ease-in-out'});
+  }
 }
-
-function closeInspection() {
-  const id = inspecting.id;
-  expandedDay = returnView.day;
-  inspecting = null;
-  render(true);
-  grid.scrollTo(returnView.left,returnView.top);
-  document.getElementById('view-' + id)?.focus({preventScroll:true});
-}
-endPreview.onclick = closeInspection;
 
 function drawDay(column, day, groups, overlaps, front, bringForward) {
   column.replaceChildren(element('strong', expandedDay ? day + '요일 · 전체 수업' : day));
-  const sideBySide = expandedDay || inspecting;
+  const sideBySide = !!expandedDay;
   if (sideBySide) column.style.setProperty('--lanes', arrange(groups));
   for (const current of groups) {
     const sections = current.sections.filter(s => sideBySide || front.has(s.course));
@@ -273,12 +267,11 @@ function drawDay(column, day, groups, overlaps, front, bringForward) {
     stack.style.gridRow = (first + 1) + ' / ' + (last + 2);
     if (sideBySide) stack.style.gridColumn = current.lane + 1;
     const course = sections[0].course;
-    stack.classList.toggle('inspected', course === inspecting);
     stack.style.setProperty('--hue', course.hue);
     stack.classList.toggle('picked', sections.some(s => isChosen(s.course)));
     let clash = false;
     for (let i = first; i <= last; i++) {
-      if (overlaps.has(day + i) && (course === inspecting || sections.some(s => isChosen(s.course)))) clash = true;
+      if (overlaps.has(day + i) && sections.some(s => isChosen(s.course))) clash = true;
     }
     stack.classList.toggle('clash', clash);
     const header = element('div', '', 'stack-head');
@@ -398,11 +391,10 @@ function renderList(matches, conflicts) {
         info.append(element('small', c.meetings.map(([d,a,b]) => d + range(a,b)).join(' · ') + (c.video ? ' +영상' : '')));
         item.append(box,info);
         if (conflicts.has(c)) item.append(element('em','겹침'));
-        const view = element('button', c === inspecting ? '닫기' : '보기','view-section');
+        const view = element('button', '보기','view-section');
         view.id = 'view-' + c.id;
-        view.ariaPressed = String(c === inspecting);
-        view.setAttribute('aria-label', c.name + ' 시간표 미리보기');
-        view.onclick = () => inspect(c);
+        view.setAttribute('aria-label', c.name + ' 시간표에 보기');
+        view.onclick = () => showSection(c);
         const line = element('div','','section-line');
         line.append(item,view);
         panel.append(line);
@@ -414,7 +406,7 @@ function renderList(matches, conflicts) {
   if (focused) (document.getElementById(focused) || search).focus({preventScroll:true});
 }
 
-function render(keepPosition = false) {
+function render(keepPosition = false, reveal = null) {
   const type = planner.querySelector('.filters [aria-pressed=true]').textContent;
   const normalize = s => s.toLowerCase().replace(/\s/g, '');
   const query = normalize(search.value);
@@ -426,28 +418,21 @@ function render(keepPosition = false) {
     && normalize(c.keywords).includes(query) && !hidden(c));
   // Keep labs discoverable in the catalog without filling the week with long blocks.
   const onlySelected = mine.ariaPressed === 'true';
-  if (inspecting && !matches.includes(inspecting)) {
-    expandedDay = returnView.day;
-    inspecting = null;
-  }
-  endPreview.hidden = !inspecting;
-  mine.hidden = !!inspecting;
-  days.hidden = !!inspecting;
   const previewLabs = includeLabs.checked || type === '4실';
-  includeLabs.parentElement.hidden = !!inspecting || onlySelected || type === '4실' || locked.has('4실')
+  includeLabs.parentElement.hidden = onlySelected || type === '4실' || locked.has('4실')
     || !matches.some(c => c.type === '4실');
-  const visible = inspecting ? [...new Set([inspecting,...active])] : onlySelected ? active : courses.filter(c =>
-    active.includes(c) || (matches.includes(c) && (c.type !== '4실' || previewLabs)));
+  const visible = onlySelected ? active : courses.filter(c =>
+    active.includes(c) || (matches.includes(c) && (c.type !== '4실' || previewLabs || c === reveal)));
   saveImage.title = active.length ? '선택한 과목의 주간 시간표 저장' : '현재 시간표 저장';
   saveImage.disabled = !active.length && !visible.some(c => !expandedDay || c.meetings.some(m => m[0] === expandedDay));
   saveImage.onclick = () => {
-    const rows = active.length ? active : expandedDay || inspecting ? visible : [...preview];
+    const rows = active.length ? active : expandedDay ? visible : [...preview];
     downloadTimetable(rows, active.length ? '' : expandedDay, active.length > 0);
   };
   const occupied = new Map();
   const conflicts = new Set();
   const overlaps = new Set();
-  for (const c of inspecting ? visible : active) {
+  for (const c of reveal ? new Set([reveal,...active]) : active) {
     for (const [day, start, end] of c.meetings) {
       for (let i = start; i <= end; i++) {
         const slot = day + i;
@@ -461,10 +446,9 @@ function render(keepPosition = false) {
     }
   }
   mine.querySelector('b').textContent = active.length;
-  planner.querySelector('#pick-guide').hidden = !!inspecting || active.length > 0;
   feedback.classList.toggle('warning', conflicts.size > 0);
   feedback.textContent = conflicts.size ? '시간 겹침 · ' + [...overlaps].join(', ')
-    : inspecting ? inspecting.name + ' · ' + inspecting.instructor : active.length > 1 ? '시간 겹침 없음' : '';
+    : active.length > 1 ? '시간 겹침 없음' : '';
   planner.querySelector('#count').textContent = new Set(matches.map(c => c.code)).size + '과목 · ' + matches.length + '분반';
   renderList(matches, conflicts);
   const {scrollTop, scrollLeft} = grid;
@@ -480,11 +464,10 @@ function render(keepPosition = false) {
   for (let i = 1; i <= periods; i++) times.append(element('span', i + '교시\n' + (i + 8) + '시'));
   grid.append(times);
   grid.classList.toggle('expanded', !!expandedDay);
-  grid.classList.toggle('inspecting', !!inspecting);
   const columns = [];
   function drawWeek(priority = []) {
     const order = new Set([...priority, ...active, ...visible.filter(c => preview.has(c)), ...visible]);
-    if (!expandedDay && !inspecting) preview = weekLayout(order);
+    if (!expandedDay) preview = weekLayout(order);
     for (const {column,day,groups} of columns) {
       drawDay(column, day, groups, overlaps, preview, drawWeek);
     }
@@ -510,7 +493,7 @@ function render(keepPosition = false) {
     columns.push({column,day,groups});
     grid.append(column);
   }
-  drawWeek();
+  drawWeek(reveal ? [reveal] : []);
   if (expandedDay && !columns[0].groups.length) {
     grid.replaceChildren(element('p',expandedDay + '요일에 해당하는 수업이 없어요.'));
   }
