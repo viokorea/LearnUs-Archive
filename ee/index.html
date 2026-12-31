@@ -18,9 +18,9 @@
   <meta property="og:image:alt" content="LearnUs Archive · 종강해도, 강의실은 그대로.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="/LearnUs-Archive/assets/ee.css?v=6a1737495efa">
+  <link rel="stylesheet" href="/LearnUs-Archive/assets/ee.css?v=8be61c085822">
   <script src="/LearnUs-Archive/assets/ee-data.js?v=06f051898675" defer></script>
-  <script src="/LearnUs-Archive/assets/ee.js?v=2f63e82a79e6" defer></script>
+  <script src="/LearnUs-Archive/assets/ee.js?v=b620619949cc" defer></script>
   <link rel="icon" href="/LearnUs-Archive/assets/archive.svg?v=2fc9c8a43842" type="image/svg+xml">
   <link rel="preload" as="font" crossorigin type="font/woff2" href="/LearnUs-Archive/assets/PretendardVariable.woff2">
   <link rel="stylesheet" href="/LearnUs-Archive/assets/site.css?v=03c8f1120325">
@@ -45,43 +45,75 @@
   </header>
   <main id="content" class="wrap" tabindex="-1">
     <section class="ee" aria-labelledby="ee-title">
+      <p id="storage-warning" hidden>브라우저에 저장할 수 없어 새로고침하면 변경 내용이 사라져요.</p>
       <p class="semester">2027년 1학기</p>
       <h1 id="ee-title">전기전자공학부 시간표</h1>
-      <p class="sample"><strong>예상 시간표</strong> 2026.12.13 기준 · 개설 과목과 시간이 바뀔 수 있어요. 수강신청 전 공식 편람을 확인하세요.</p>
-      <details>
-        <summary>시간표 이용 안내</summary>
-        <p>2026학번 단일전공 기준으로 이번 시간표에 있는 과목만 분류했어요. 필수에는 전공필수 8과목과 전공기초인 데이터구조가 포함돼요.</p>
-        <p>4실은 4학년 실험 중에서 고르는 과목이에요. 동영상은 시간 충돌 계산에서 제외해요. 선택과 이수 기록은 이 브라우저에만 저장돼요.</p>
-        <p>학번별 졸업 요건은 다를 수 있어요. 언어인공지능의 이수 구분과 지능제어의 과목명 변경 여부는 아직 미확인이에요.</p>
-      </details>
+      <ol class="steps" aria-label="시간표 준비 단계">
+        <li><button disabled>1 전필·4실</button></li>
+        <li><button disabled>2 전공선택</button></li>
+        <li><button disabled>3 시간표</button></li>
+      </ol>
+      <div id="setup" hidden>
+        <h2 id="question" tabindex="-1"></h2>
+        <p id="hint"></p>
+        <div id="required-step">
+          <div id="required-list" class="check-grid"></div>
+          <div class="lab-heading">
+            <h3>4학년 실험</h3>
+            <label><input type="checkbox" id="labs"> 4실 이수 완료 · 모든 4실 숨기기</label>
+          </div>
+          <p>들은 실험만 개별로 체크하거나, 4실을 이수했다면 전체를 숨길 수 있어요.</p>
+          <div id="lab-list" class="check-grid"></div>
+        </div>
+        <div id="elective-list" class="check-grid" hidden></div>
+        <div class="setup-actions">
+          <button id="back" hidden>이전</button>
+          <button id="cancel-setup" hidden>취소</button>
+          <span id="progress" role="status"></span>
+          <button id="next">전공선택으로</button>
+        </div>
+      </div>
       <noscript>시간표를 보려면 자바스크립트를 켜 주세요.</noscript>
-      <div class="ee-layout">
-        <aside class="picker" aria-label="과목 검색">
-          <button id="expand-list" aria-expanded="true" aria-controls="catalog">과목 찾기 <span id="count"></span></button>
-          <div id="catalog">
-            <input type="search" aria-label="과목, 약칭, 교수, 학정번호" placeholder="과목·약칭·교수·학정번호 검색">
-            <div class="filters" role="group" aria-label="이수 구분">
-              <button aria-pressed="true">전체</button>
-              <button aria-pressed="false">필수</button>
-              <button aria-pressed="false">4실</button>
-              <button aria-pressed="false">전선</button>
+      <div id="timetable" hidden>
+        <details>
+          <summary>예상 시간표 · 2026.12.13 기준 <svg class="i-chevron-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>개설 과목과 시간은 수강신청 전 공식 편람에서 확인하세요.</p>
+          <p>꼭 들을 분반을 체크하면 같은 과목의 다른 분반이 숨겨져요. 4실도 선택한 분반만 남아요.</p>
+          <p>주간 보기에는 시간이 겹치지 않는 조합 하나를 보여줘요. 화살표로 과목을 바꾸면 같은 분반의 다른 요일도 함께 바뀌어요. 요일 옆 숫자는 해당 요일의 분반 수예요.</p>
+          <p>2026학번 단일전공 기준으로 이번 시간표에 있는 과목만 분류했어요. 필수에는 전공필수 8과목과 전공기초인 데이터구조가 포함돼요.</p>
+          <p>4실은 4학년 실험 중에서 고르는 과목이에요. 동영상은 시간 충돌 계산에서 제외해요. 선택과 이수 기록은 이 브라우저에만 저장돼요.</p>
+          <p>학번별 졸업 요건은 다를 수 있어요. 언어인공지능의 이수 구분과 지능제어의 과목명 변경 여부는 아직 미확인이에요.</p>
+        </details>
+        <div id="pick-guide">
+          <h2>꼭 들을 수업부터 체크하세요</h2>
+          <button id="find-first">과목 찾기 <svg class="i-arrow-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></button>
+        </div>
+        <div class="ee-layout">
+          <aside class="picker" aria-label="과목 검색">
+            <button id="expand-list" aria-expanded="true" aria-controls="catalog">과목 찾기 <span id="count"></span></button>
+            <div id="catalog">
+              <input type="search" aria-label="과목, 약칭, 교수, 학정번호" placeholder="과목·약칭·교수·학정번호 검색">
+              <div class="filters" role="group" aria-label="이수 구분">
+                <button aria-pressed="true">전체</button>
+                <button aria-pressed="false">필수</button>
+                <button aria-pressed="false">4실</button>
+                <button aria-pressed="false">전선</button>
+              </div>
+              <select aria-label="관심 분야"><option value="">관심 분야 전체</option></select>
+              <div id="course-list"></div>
             </div>
-            <select aria-label="관심 분야"><option value="">관심 분야 전체</option></select>
-            <div class="history">
-              <label><input type="checkbox" id="labs"> 4실 이수 완료</label>
-              <button id="past" aria-pressed="false">이수 과목 보기</button>
+          </aside>
+          <div class="board">
+            <div class="ee-summary">
+              <button id="end-preview" hidden>미리보기 닫기 ×</button>
+              <button id="mine" aria-pressed="false"><svg class="i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 선택한 과목만 <b>0</b></button>
+              <label class="lab-toggle"><input id="include-labs" type="checkbox"> 4실 포함</label>
+              <p id="feedback" role="status"></p>
+              <button id="save-image"><svg class="i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> 이미지 저장</button>
             </div>
-            <p id="storage-warning" hidden>브라우저 저장이 꺼져 있어 새로고침하면 초기화돼요.</p>
-            <div id="course-list"></div>
+            <div class="ee-days" role="group" aria-label="주간 또는 요일별 분반 보기"></div>
+            <div class="schedule" tabindex="0" role="region" aria-label="요일별 시간표"></div>
           </div>
-        </aside>
-        <div class="board">
-          <div class="ee-summary">
-            <button id="mine" aria-pressed="false"><svg class="i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 선택한 과목만 <b>0</b></button>
-            <p id="feedback" role="status"></p>
-          </div>
-          <div class="ee-days" role="group" aria-label="요일로 이동"></div>
-          <div class="schedule" tabindex="0" role="region" aria-label="요일별 시간표"></div>
         </div>
       </div>
     </section>
