@@ -18,9 +18,9 @@
   <meta property="og:image:alt" content="LearnUs Archive · 종강해도, 강의실은 그대로.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="/LearnUs-Archive/assets/ee.css?v=9c94feddbcd1">
-  <script src="/LearnUs-Archive/assets/ee-data.js?v=0f8a7a1fd0e0" defer></script>
-  <script src="/LearnUs-Archive/assets/ee.js?v=a24a663ac4b5" defer></script>
+  <link rel="stylesheet" href="/LearnUs-Archive/assets/ee.css?v=6a1737495efa">
+  <script src="/LearnUs-Archive/assets/ee-data.js?v=06f051898675" defer></script>
+  <script src="/LearnUs-Archive/assets/ee.js?v=2f63e82a79e6" defer></script>
   <link rel="icon" href="/LearnUs-Archive/assets/archive.svg?v=2fc9c8a43842" type="image/svg+xml">
   <link rel="preload" as="font" crossorigin type="font/woff2" href="/LearnUs-Archive/assets/PretendardVariable.woff2">
   <link rel="stylesheet" href="/LearnUs-Archive/assets/site.css?v=03c8f1120325">
@@ -50,25 +50,40 @@
       <p class="sample"><strong>예상 시간표</strong> 2026.12.13 기준 · 개설 과목과 시간이 바뀔 수 있어요. 수강신청 전 공식 편람을 확인하세요.</p>
       <details>
         <summary>시간표 이용 안내</summary>
-        <p>동영상 수업은 시간 충돌 계산에서 제외해요. 전공선택(필수) 실험은 전공선택에 포함돼요.</p>
+        <p>2026학번 단일전공 기준으로 이번 시간표에 있는 과목만 분류했어요. 필수에는 전공필수 8과목과 전공기초인 데이터구조가 포함돼요.</p>
+        <p>4실은 4학년 실험 중에서 고르는 과목이에요. 동영상은 시간 충돌 계산에서 제외해요. 선택과 이수 기록은 이 브라우저에만 저장돼요.</p>
         <p>학번별 졸업 요건은 다를 수 있어요. 언어인공지능의 이수 구분과 지능제어의 과목명 변경 여부는 아직 미확인이에요.</p>
       </details>
       <noscript>시간표를 보려면 자바스크립트를 켜 주세요.</noscript>
-      <div class="ee-tools">
-        <div class="filters" role="group" aria-label="이수 구분">
-          <button aria-pressed="true">전체</button>
-          <button aria-pressed="false">전공기초</button>
-          <button aria-pressed="false">전공필수</button>
-          <button aria-pressed="false">전공선택</button>
+      <div class="ee-layout">
+        <aside class="picker" aria-label="과목 검색">
+          <button id="expand-list" aria-expanded="true" aria-controls="catalog">과목 찾기 <span id="count"></span></button>
+          <div id="catalog">
+            <input type="search" aria-label="과목, 약칭, 교수, 학정번호" placeholder="과목·약칭·교수·학정번호 검색">
+            <div class="filters" role="group" aria-label="이수 구분">
+              <button aria-pressed="true">전체</button>
+              <button aria-pressed="false">필수</button>
+              <button aria-pressed="false">4실</button>
+              <button aria-pressed="false">전선</button>
+            </div>
+            <select aria-label="관심 분야"><option value="">관심 분야 전체</option></select>
+            <div class="history">
+              <label><input type="checkbox" id="labs"> 4실 이수 완료</label>
+              <button id="past" aria-pressed="false">이수 과목 보기</button>
+            </div>
+            <p id="storage-warning" hidden>브라우저 저장이 꺼져 있어 새로고침하면 초기화돼요.</p>
+            <div id="course-list"></div>
+          </div>
+        </aside>
+        <div class="board">
+          <div class="ee-summary">
+            <button id="mine" aria-pressed="false"><svg class="i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 선택한 과목만 <b>0</b></button>
+            <p id="feedback" role="status"></p>
+          </div>
+          <div class="ee-days" role="group" aria-label="요일로 이동"></div>
+          <div class="schedule" tabindex="0" role="region" aria-label="요일별 시간표"></div>
         </div>
-        <select aria-label="관심 분야"><option value="">관심 분야 전체</option></select>
-        <input type="search" aria-label="과목, 약칭, 교수, 학정번호" placeholder="과목·약칭·교수·학정번호">
-        <button id="mine" aria-pressed="false"><svg class="i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 선택한 과목만 <b>0</b></button>
       </div>
-      <div class="ee-summary"><span id="count"></span><p id="feedback" role="status"></p></div>
-      <p id="unscheduled"></p>
-      <div class="ee-days" role="group" aria-label="요일로 이동"></div>
-      <div class="schedule" tabindex="0" role="region" aria-label="요일별 시간표"></div>
     </section>
   </main>
   <footer>
