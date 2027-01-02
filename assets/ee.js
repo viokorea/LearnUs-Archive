@@ -19,8 +19,8 @@ const aliases = {
 
 function category(code) {
   if (['2010','2020','2030','2040','2050','2060','2111','3313','4610'].includes(code)) return '필수';
-  if (['4423','4424','4473','4621','semilab'].includes(code)) return '4실';
-  return ['4626','4548'].includes(code) ? '미확인' : '전선';
+  if (['4423','4424','4473','4548','4621','semilab'].includes(code)) return '4실';
+  return '전선';
 }
 
 const codes = [...new Set(eeSections.map(row => row[0]))];
@@ -364,7 +364,7 @@ function renderList(matches, conflicts) {
     if (!groups.has(c.code)) groups.set(c.code, []);
     groups.get(c.code).push(c);
   }
-  for (const type of ['필수','4실','전선','미확인']) {
+  for (const type of ['필수','4실','전선']) {
     const groupsOfType = [...groups.values()].filter(group => group[0].type === type);
     if (!groupsOfType.length) continue;
     const heading = element('summary', type + ' · ' + groupsOfType.length + '과목','group-title');
@@ -535,7 +535,6 @@ let step;
 // Keep edits in the form until the user finishes all steps.
 for (const code of codes) {
   const {title,type} = courses.find(c => c.code === code);
-  if (type === '미확인') continue;
   const group = {'필수':'required-list','전선':'elective-list','4실':'lab-list'}[type];
   const label = element('label');
   const input = element('input');
@@ -543,7 +542,7 @@ for (const code of codes) {
   input.setAttribute('aria-label', title + ' 이수');
   checks.set(code,input);
   const name = element('span', title);
-  name.append(element('small', code === 'semilab' ? '학정번호·인정 여부 미확인' : 'EEE' + code));
+  name.append(element('small', code === 'semilab' ? '학정번호 미정' : 'EEE' + code));
   label.append(input,name);
   setup.querySelector('#' + group).append(label);
 }
