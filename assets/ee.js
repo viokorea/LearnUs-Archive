@@ -19,8 +19,8 @@ const aliases = {
 
 function category(code) {
   if (['2010','2020','2030','2040','2050','2060','2111','3313','4610'].includes(code)) return '필수';
-  if (['4423','4424','4473','4621'].includes(code)) return '4실';
-  return ['4626','4548','semilab'].includes(code) ? '미확인' : '전선';
+  if (['4423','4424','4473','4621','semilab'].includes(code)) return '4실';
+  return ['4626','4548'].includes(code) ? '미확인' : '전선';
 }
 
 const codes = [...new Set(eeSections.map(row => row[0]))];
@@ -543,7 +543,7 @@ for (const code of codes) {
   input.setAttribute('aria-label', title + ' 이수');
   checks.set(code,input);
   const name = element('span', title);
-  name.append(element('small', 'EEE' + code));
+  name.append(element('small', code === 'semilab' ? '학정번호·인정 여부 미확인' : 'EEE' + code));
   label.append(input,name);
   setup.querySelector('#' + group).append(label);
 }
