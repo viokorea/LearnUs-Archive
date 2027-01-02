@@ -6,28 +6,30 @@ const topics = {
   '통신·신호': ['2060','3410','3430','4420','4624'],
   '제어·AI': ['3314','4110','4320','4626'],
   '전자기·전력': ['2030','3543','4140','4340','4350'],
-  '실험·설계': ['2111','3313','4423','4424','4473','4610','4621','4625'],
+  '실험·설계': ['2111','3313','4423','4424','4473','4610','4621','4625','4548','semilab'],
   '바이오': ['3548'],
 };
 const aliases = {
+  semilab:'반설제실',
   2010:'기회 기회이', 2020:'데구 자료구조', 2030:'공전자', 2040:'디논', 2050:'전회1',
   2060:'신시', 2111:'아실', 3210:'물전', 3313:'디실', 3314:'기인지 기계학습및패턴인식',
-  3410:'확랜', 3510:'전회2', 3511:'디전', 3530:'컴구', 4110:'자율시스템강화학습',
+  3410:'확랜', 3510:'전회2', 3511:'디전', 3530:'컴구', 4110:'지능제어 강화학습',
   4420:'디신처', 4473:'임실', 4610:'종설',
 };
 
 function category(code) {
   if (['2010','2020','2030','2040','2050','2060','2111','3313','4610'].includes(code)) return '필수';
   if (['4423','4424','4473','4621'].includes(code)) return '4실';
-  return code === '4626' ? '미확인' : '전선';
+  return ['4626','4548','semilab'].includes(code) ? '미확인' : '전선';
 }
 
 const codes = [...new Set(eeSections.map(row => row[0]))];
 const courses = eeSections.map(([code, section, title, instructor, video, meetings]) => ({
-  code, section, title, name: title + '-' + section, instructor: instructor || '교수 미정',
-  video, meetings, type: category(code), id: code + '-' + section,
+  code, section, title, name: section ? title + '-' + section : title, instructor: instructor || '교수 미정',
+  note: video === null ? ' · 편람 확인' : video ? ' +영상' : '',
+  meetings, type: category(code), id: code + '-' + section,
   hue: (codes.indexOf(code) * 137 + 210) % 360,
-  keywords: [title, aliases[code], instructor, 'EEE' + code + '-' + section].join(' '),
+  keywords: [title, aliases[code], instructor, code === 'semilab' ? '' : 'EEE' + code + (section ? '-' + section : '')].join(' '),
 }));
 
 const planner = document.querySelector('.ee');
@@ -208,7 +210,7 @@ async function downloadTimetable(rows, day, selected) {
       text(c.title,bx+11,by+25,17,color,750,unit-32);
       text(c.type + ' · ' + range(start,end) + '교시',bx+11,by+46,13,color);
       sections.forEach(({course,room},i) => {
-        const info = [course.section+'분반',course.instructor,room,course.video ? '+영상' : ''].join(' ');
+        const info = [course.section && course.section+'분반',course.instructor,room+course.note].join(' ');
         text(info,bx+11,by+68+i*20,14,color,550,unit-32);
       });
     }
@@ -327,8 +329,8 @@ function drawDay(column, day, groups, overlaps, front, bringForward) {
       button.dataset.course = c.id;
       button.ariaPressed = String(isChosen(c));
       button.setAttribute('aria-label', [label, c.name, c.instructor, room, c.type].join(' '));
-      button.append(element('span', c.section + ' ' + c.instructor),
-        element('small', (multi ? '' : range(first,last) + '교시 · ') + room + (c.video ? ' +영상' : '')));
+      button.append(element('span', (c.section ? c.section + ' ' : '') + c.instructor),
+        element('small', (multi ? '' : range(first,last) + '교시 · ') + room + c.note));
       button.onclick = () => {
         toggleCourse(c);
         const selector = '[data-course="' + c.id + '"]';
@@ -373,7 +375,7 @@ function renderList(matches, conflicts) {
       const row = element('summary','','subject');
       row.style.setProperty('--hue', hue);
       const picked = group.find(isChosen);
-      const status = picked ? '✓ ' + picked.section + '분반' : group.length + '개 분반';
+      const status = picked ? '✓ ' + (picked.section ? picked.section + '분반' : '선택') : group.length + '개 분반';
       const caption = element('small', conflicts.has(picked) ? status + ' · 겹침' : status);
       caption.classList.toggle('warning', conflicts.has(picked));
       row.append(element('b',title),caption);
@@ -387,8 +389,8 @@ function renderList(matches, conflicts) {
         box.checked = isChosen(c);
         box.setAttribute('aria-label', c.name + ' ' + c.instructor + ' 선택');
         box.onchange = () => toggleCourse(c);
-        const info = element('span', c.section + '분반 · ' + c.instructor);
-        info.append(element('small', c.meetings.map(([d,a,b]) => d + range(a,b)).join(' · ') + (c.video ? ' +영상' : '')));
+        const info = element('span', (c.section ? c.section + '분반 · ' : '분반 미정 · ') + c.instructor);
+        info.append(element('small', c.meetings.map(([d,a,b]) => d + range(a,b)).join(' · ') + c.note));
         item.append(box,info);
         if (conflicts.has(c)) item.append(element('em','겹침'));
         const view = element('button', '보기','view-section');
